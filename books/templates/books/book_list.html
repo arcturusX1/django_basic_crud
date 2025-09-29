@@ -18,9 +18,12 @@
     <ul>
         {% for book in books %}
         <li>
-            <strong>{{ book.title }}</strong> by
-            {{ book.author }}
-            <button type="submit">Delete</button>
+            <strong>{{ book.title }}</strong> by {{ book.author }}
+            <form method="post", style="display:inline">
+                {% csrf_token %}
+                <input type="hidden" name="delete_id" value="{{ book.id }}">
+                <button type="submit">Delete</button>
+            </form>
         </li>
         {% empty %}
         <li>No Books</li>

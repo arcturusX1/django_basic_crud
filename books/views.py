@@ -15,15 +15,17 @@ class BookDetailView(generics.RetrieveUpdateDestroyAPIView):  # Inherits from DR
     serializer_class = BookSerializer  # Specifies the serializer to convert Book objects to and from JSON
 
 def book_list_create(request):
-    if request.method == 'POST':
-        form = BookForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('book_list')
-    elif request.method =='DELETE':
-        book = Book.objects.delete(id)
+    if request.method == 'POST':  # Check if the request is a POST (form submission)
+        if 'delete_id' in request.POST:  # If the form contains 'delete_id', it's a delete request
+            Book.objects.filter(id=request.POST['delete_id']).delete()  # Delete the book with the given ID
+            return redirect('book_list')  # Redirect to the book list page after deletion
+        else:
+            form = BookForm(request.POST)  # Create a form instance with POST data
+            if form.is_valid():  # Validate the form
+                form.save()  # Save the new book to the database
+                return redirect ('book_list')  # Redirect to the book list page after adding
     else:    
-        form = BookForm()
+        form = BookForm()  # Create an empty form for GET requests
     
-    books = Book.objects.all() #grab all books
-    return render(request, 'books/book_list.html', {'form': form, 'books': books})
+    books = Book.objects.all()  # Retrieve all books from the database
+    return render(request, 'books/book_list.html', {'form': form, 'books': books})  # Render the template with the form and books
