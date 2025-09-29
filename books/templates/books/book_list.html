@@ -1,0 +1,30 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booklist</title>
+</head>
+<body>
+    <h1>Add book</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Book</button>
+    </form>
+
+    <h2>Book List</h2>
+
+    <ul>
+        {% for book in books %}
+        <li>
+            <strong>{{ book.title }}</strong> by
+            {{ book.author }}
+            <button type="submit">Delete</button>
+        </li>
+        {% empty %}
+        <li>No Books</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
